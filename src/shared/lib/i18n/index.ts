@@ -1,24 +1,83 @@
 const messages = {
-  "landing.meta.title": "Relay – Voices from the sidelines, mile by mile",
-  "landing.badge": "Coming soon",
-  "landing.headline.lead": "Voices from the sidelines,",
-  "landing.headline.em": "mile by mile.",
-  "landing.body.before": "Relay is a warm running companion — ",
-  "landing.body.emphasis": "a handwritten note, not a heart-rate chart.",
-  "landing.feature.voice": "Voice memos",
-  "landing.feature.song": "Song dedications",
-  "landing.feature.text": "Text messages",
-  "landing.feature.mile": "Mile marker delivery",
-  "landing.feature.memories": "Race memories",
-  "landing.quote.from": "At mile 18 · from your daughter",
-  "landing.quote.text": '"Go get it mama, you are the fastest."',
-  "landing.quote.meta": "Voice · 0:12 · delivered automatically",
-  "landing.notify.label": "Be the first to know when Relay launches →",
-  "landing.notify.placeholder": "your@email.com",
-  "landing.notify.cta": "Notify me",
-  "landing.notify.success": "You're on the list. We'll be in touch. 💙",
-  "landing.instagram": "Follow us @run.relay",
-  "landing.footer": "relay · a warmer way to run · iOS & Android · coming soon",
+  "landing.meta.title": "Relay — a warmer way to run",
+  "landing.meta.description":
+    "Relay lets your crew send voice notes, texts, and songs that surface right when you need them, mile by mile.",
+  "landing.nav.download": "Download",
+  "landing.logo.alt": "Relay",
+  "landing.eyebrow": "Relay Run · out now on iOS & Android",
+  "landing.hero.titleLead": "A warmer",
+  "landing.hero.titleMid": "way to ",
+  "landing.hero.titleEm": "run.",
+  "landing.hero.subtitle":
+    "Relay lets the people cheering you on send voice notes, texts, and songs timed to your race — so they're with you at mile 3, mile 9, and the finish line, even when they can't be there.",
+  "landing.hero.download": "Download Relay",
+  "landing.hero.seeHow": "See how it works",
+  "landing.hero.imageAlt":
+    "Relay app home screen showing an upcoming race, supporter count, and messages queued along the route",
+  "landing.scroll": "Scroll",
+  "landing.intro.before":
+    "Running is usually something you do alone. Relay changes the pace — your crew can send voice notes, texts, and songs timed to the exact ",
+  "landing.intro.emphasis": "mile or minute",
+  "landing.intro.after":
+    " you need them, so you're never really running by yourself. Turns out, the miles go by faster with company.",
+  "landing.stop.start.tag": "Start line",
+  "landing.stop.start.title": "Set up your race in a minute.",
+  "landing.stop.start.body":
+    "Name it, set the date and distance, and choose how messages arrive — GPS-triggered by mile, or timer-triggered by minute, so training runs and treadmill miles get cheered on too.",
+  "landing.stop.start.alt":
+    "Edit race screen showing race name, date, distance, goal time, and a choice between by-mile or by-time delivery",
+  "landing.stop.crew.tag": "Rally your crew",
+  "landing.stop.crew.title": "Share your race in seconds.",
+  "landing.stop.crew.body":
+    "Send a link or a QR code and anyone can hop in — your coach, your college roommate, your whole group chat. No account required for them to start cheering.",
+  "landing.stop.crew.alt":
+    "Rally your crew screen with share link and QR code options, and a list of six supporters",
+  "landing.stop.send.tag": "Send relays",
+  "landing.stop.send.title": "Cheer from anywhere.",
+  "landing.stop.send.body":
+    "No app to download — the link opens a simple web form right in their browser. Your crew can record a voice note, write a message, or send a song, then pick the exact mile or minute they want it to land.",
+  "landing.stop.send.alt":
+    "Send relays screen letting a supporter choose voice, text, or song format and pick a delivery mile",
+  "landing.stop.track.tag": "During the run",
+  "landing.stop.track.title": "Every mile, tracked live.",
+  "landing.stop.track.body":
+    "Distance, pace, and a projected finish time update as you go — so you always know exactly where you are and how much course is left.",
+  "landing.stop.track.alt":
+    "Live run tracking screen showing distance, elapsed time, average pace, current pace, and distance to go",
+  "landing.stop.voices.tag": "Voices from the sidelines",
+  "landing.stop.voices.title": "Right when you need them.",
+  "landing.stop.voices.body":
+    "Messages surface automatically at their mile or minute — no checking your phone mid-stride. If one hits just right, tap to replay it as many times as you need to get you through.",
+  "landing.stop.voices.alt":
+    "A message from a supporter named Gaby surfacing mid-run with a voice waveform to play",
+  "landing.stop.finish.tag": "Finish line",
+  "landing.stop.finish.title": "Save the memory, not just the number.",
+  "landing.stop.finish.body":
+    "Every race gets saved with the messages that carried you through it — distance, time, and pace alongside the voices that got you to the finish.",
+  "landing.stop.finish.alt":
+    "Saved race screen for a 10K showing stats and a list of replayable messages from a runner's crew",
+  "landing.quote.before": "I'd never run for fun, but I'll always ",
+  "landing.quote.accent": "run my mouth",
+  "landing.quote.after": " about how proud I am of you.",
+  "landing.quote.who": "— the kind of message that finds you exactly when you need it",
+  "landing.cta.badge": "Available now",
+  "landing.cta.titleLead": "Someone's waiting",
+  "landing.cta.titleMid": "to ",
+  "landing.cta.titleEm": "cheer",
+  "landing.cta.titleTail": " you on.",
+  "landing.cta.subtitle":
+    "Relay is live on the App Store and Google Play. Set up your first race, invite your crew, and let them carry you through it — one mile at a time.",
+  "landing.store.apple.small": "Download on the",
+  "landing.store.apple.name": "App Store",
+  "landing.store.google.small": "Get it on",
+  "landing.store.google.name": "Google Play",
+  "landing.social.instagram": "Instagram",
+  "landing.social.instagramLabel": "Relay on Instagram",
+  "landing.social.tiktok": "TikTok",
+  "landing.social.tiktokLabel": "Relay on TikTok",
+  "landing.social.x": "X",
+  "landing.social.xLabel": "Relay on X",
+  "landing.footer": "relay · a warmer way to run · iOS & Android",
 
   "support.documentTitle": "Support · Relay",
   "support.brand": "relay",
@@ -191,6 +250,8 @@ const messages = {
   "race.greeting.eyebrow": "You're cheering on",
   "race.greeting.lede.mile":
     "Send a message for the mile you choose. They'll hear it when they need a little extra push.",
+  "race.greeting.lede.km":
+    "Send a message for the kilometer you choose. They'll hear it when they need a little extra push.",
   "race.greeting.lede.time":
     "Send a message for the moment you choose. They'll hear it when they need a little extra push.",
   "race.fromName.label": "Your name",
@@ -202,6 +263,7 @@ const messages = {
   "race.format.song": "Song",
   "race.format.tabsAria": "Message format",
   "race.voice.limitHint": "Up to {seconds} seconds",
+  "race.voice.limitHintLong": "Record up to 2 minutes",
   "race.voice.record": "Record audio",
   "race.voice.stop": "Stop",
   "race.voice.yourRecording": "Your recording",
@@ -233,6 +295,8 @@ const messages = {
   "race.deliver.conflictTitle": "That spot is taken",
   "race.deliver.conflictBody.mile":
     "Two relays can’t land at the same mile. Choose a different distance on the timeline.",
+  "race.deliver.conflictBody.km":
+    "Two relays can’t land at the same kilometer. Choose a different distance on the timeline.",
   "race.deliver.conflictBody.time":
     "Two relays can’t land at the same time. Choose a different moment on the timeline.",
   "race.deliver.conflictClose": "Got it",
@@ -242,6 +306,8 @@ const messages = {
   "race.footer.base": "No login. Free.",
   "race.footer.mile":
     "No login. Free. Your voice, straight to them at mile {mile}.",
+  "race.footer.km":
+    "No login. Free. Your voice, straight to them at kilometer {km}.",
   "race.footer.time": "No login. Free. Your voice, straight to them at {time}.",
   "race.brandAria": "relay",
   "race.defaultRunner": "Runner",
@@ -341,6 +407,7 @@ const messages = {
   "admin.console.tab.users": "Users",
   "admin.console.tab.races": "Races",
   "admin.console.tab.reviews": "Reviews",
+  "admin.console.tab.reports": "Reports",
   "admin.modal.close": "Close",
   "admin.modal.save": "Save",
   "admin.overview.title": "Platform overview",
@@ -512,6 +579,36 @@ const messages = {
   "admin.reviews.ratingValue": "{rating} / 5",
   "admin.reviews.viewUser": "Open user",
   "admin.reviews.viewRace": "Open race",
+  "admin.reports.title": "Reports",
+  "admin.reports.lede":
+    "Reports sent from a friend's profile. The reported person is not notified.",
+  "admin.reports.listTitle": "User reports",
+  "admin.reports.liveSearchPlaceholder": "Search people, reason, or details",
+  "admin.reports.emptyList": "No reports yet.",
+  "admin.reports.emptySearch": "No reports match this search.",
+  "admin.reports.listError": "Could not load reports.",
+  "admin.reports.modalTitle": "Report",
+  "admin.reports.table.reported": "Reported",
+  "admin.reports.table.reporter": "Reporter",
+  "admin.reports.table.reason": "Reason",
+  "admin.reports.table.details": "Details",
+  "admin.reports.table.date": "Date",
+  "admin.reports.field.reason": "Reason",
+  "admin.reports.field.details": "Details",
+  "admin.reports.field.noDetails": "No details",
+  "admin.reports.field.reported": "Reported person",
+  "admin.reports.field.reportedId": "Reported user ID",
+  "admin.reports.field.reporter": "Reporter",
+  "admin.reports.field.reporterId": "Reporter user ID",
+  "admin.reports.field.date": "Submitted",
+  "admin.reports.noDate": "—",
+  "admin.reports.reason.spam": "Spam",
+  "admin.reports.reason.harassment": "Harassment",
+  "admin.reports.reason.inappropriate": "Inappropriate",
+  "admin.reports.reason.other": "Other",
+  "admin.reports.reason.unknown": "Unknown",
+  "admin.reports.viewReported": "Open reported user",
+  "admin.reports.viewReporter": "Open reporter",
   "admin.eventCodes.title": "Events & Codes",
   "admin.eventCodes.lede":
     "Create event codes, assign organizers, and set the rules for each event.",
@@ -568,6 +665,7 @@ const messages = {
   "admin.eventCodes.field.organizerName": "Organizer company",
   "admin.eventCodes.field.eventName": "Event name",
   "admin.eventCodes.field.eventDate": "Event date",
+  "admin.eventCodes.field.startTime": "Start time",
   "admin.eventCodes.field.distanceMiles": "Distance (miles)",
   "admin.eventCodes.field.messageLimit": "Race message limit",
   "admin.eventCodes.placeholder.eventName": "Boston Marathon 2026",

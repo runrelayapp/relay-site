@@ -46,6 +46,11 @@ function adminTabs(): AdminTab[] {
       to: '/admin/reviews',
       label: t('admin.console.tab.reviews'),
       isActive: (pathname) => pathname.startsWith('/admin/reviews')
+    },
+    {
+      to: '/admin/reports',
+      label: t('admin.console.tab.reports'),
+      isActive: (pathname) => pathname.startsWith('/admin/reports')
     }
   ];
 }

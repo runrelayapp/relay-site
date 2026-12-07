@@ -14,11 +14,14 @@ export interface MusicTrack {
   durationMs: number;
 }
 
+export type DistanceUnit = 'mi' | 'km';
+
 export interface PageContext {
   raceId: string;
   name: string;
   race: string;
   distance: number;
+  distanceUnit: DistanceUnit;
   deliverMode: DeliverMode;
   maxTimeSeconds: number;
   messageTriggerType: MessageTriggerType;
@@ -57,6 +60,7 @@ export interface SubmitPayload {
   textContent?: string;
   track?: MusicTrack;
   voiceBlob?: Blob;
+  voiceDurationSeconds?: number;
 }
 
 export interface SubmitResult {

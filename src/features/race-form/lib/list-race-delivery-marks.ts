@@ -1,4 +1,4 @@
-import { collection, getDocs } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
 import type { FirebaseContext } from '@/shared/firebase';
 import type { DeliverMode } from '../model/types';
 
@@ -10,38 +10,50 @@ export interface RaceDeliveryMark {
   timeTrigger?: number;
 }
 
+function readTriggers(value: unknown): number[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value.filter(
+    (item): item is number => typeof item === 'number' && Number.isFinite(item)
+  );
+}
+
 /**
- * Loads existing delivery points for the timeline (invite link = capability).
- * Only mile/time triggers are used in the UI.
+ * Loads taken delivery points from `raceDeliveryMarks/{raceId}`, a public
+ * mirror of the race's event triggers (event content stays private).
  */
 export async function listRaceDeliveryMarks(
   firebaseCtx: FirebaseContext | null,
   raceId: string,
   deliverMode: DeliverMode
 ): Promise<RaceDeliveryMark[]> {
-  if (!firebaseCtx || !raceId.trim()) {
+  const trimmedRaceId = raceId.trim();
+
+  if (!firebaseCtx || !trimmedRaceId) {
     return [];
   }
 
-  const snapshot = await getDocs(
-    collection(firebaseCtx.db, 'races', raceId.trim(), 'events')
+  const snapshot = await getDoc(
+    doc(firebaseCtx.db, 'raceDeliveryMarks', trimmedRaceId)
   );
 
-  const marks: RaceDeliveryMark[] = [];
-
-  for (const eventDoc of snapshot.docs) {
-    const data = eventDoc.data() as Record<string, unknown>;
-    if (deliverMode === 'time') {
-      if (typeof data.timeTrigger === 'number' && Number.isFinite(data.timeTrigger)) {
-        marks.push({ id: eventDoc.id, timeTrigger: data.timeTrigger });
-      }
-      continue;
-    }
-
-    if (typeof data.mileTrigger === 'number' && Number.isFinite(data.mileTrigger)) {
-      marks.push({ id: eventDoc.id, mileTrigger: data.mileTrigger });
-    }
+  if (!snapshot.exists()) {
+    return [];
   }
 
-  return marks;
+  const data = snapshot.data() as Record<string, unknown>;
+
+  if (deliverMode === 'time') {
+    return readTriggers(data.timeTriggers).map((timeTrigger, index) => ({
+      id: `time-${index}`,
+      timeTrigger
+    }));
+  }
+
+  return readTriggers(data.mileTriggers).map((mileTrigger, index) => ({
+    id: `mile-${index}`,
+    mileTrigger
+  }));
 }

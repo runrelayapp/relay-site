@@ -9,6 +9,7 @@ import {
   AdminOverviewPage,
   AdminRaceEventsPage,
   AdminRacesPage,
+  AdminReportsPage,
   AdminReviewsPage,
   AdminUsersPage
 } from '@/features/admin';
@@ -94,6 +95,7 @@ export function AppRouter(): React.JSX.Element {
           <Route path="organizers" element={<AdminOrganizersPage />} />
           <Route path="organizers/:organizerId" element={<AdminOrganizerDetailPage />} />
           <Route path="reviews" element={<AdminReviewsPage />} />
+          <Route path="reports" element={<AdminReportsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

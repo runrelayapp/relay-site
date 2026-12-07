@@ -17,6 +17,7 @@ import {
   ensureOrganizerEventForAdminCode,
   mapEventCodeRegistryFields,
   parseEventCodeMessageLimit,
+  parseEventStartTime,
   syncOrganizerEventMetadataForCode
 } from '@/shared/firestore/eventCodeRegistry';
 import {
@@ -95,6 +96,7 @@ function mapEventCode(id: string, data: DocumentData): AdminEventCode {
         ? data.organizerEmail.trim().toLowerCase()
         : null,
     eventDate: registry.eventDate,
+    startTime: registry.startTime,
     distanceMiles: registry.distanceMiles,
     messageLimit: registry.messageLimit,
     notes: typeof data.notes === 'string' ? data.notes : '',
@@ -230,6 +232,7 @@ export interface UpsertAdminEventCodeInput {
   eventName: string;
   organizerEmail: string;
   eventDate: string;
+  startTime: string;
   distanceMiles: number;
   messageLimit: number;
   notes: string;
@@ -280,6 +283,7 @@ export async function createAdminEventCode(
 
   const distanceMiles = clampAdminEventDistanceMiles(input.distanceMiles);
   const messageLimit = parseEventCodeMessageLimit(input.messageLimit);
+  const startTime = parseEventStartTime(input.startTime);
 
   await ensureOrganizerEventForAdminCode(firebaseCtx, {
     eventCode: code,
@@ -299,6 +303,7 @@ export async function createAdminEventCode(
     organizerEmail:
       input.organizerEmail.trim().toLowerCase() || organizer.email || null,
     eventDate,
+    startTime,
     distanceMiles,
     messageLimit,
     notes: input.notes.trim(),
@@ -349,6 +354,7 @@ export async function upsertAdminEventCode(
   const eventDate = input.eventDate.trim();
   const distanceMiles = clampAdminEventDistanceMiles(input.distanceMiles);
   const messageLimit = parseEventCodeMessageLimit(input.messageLimit);
+  const startTime = parseEventStartTime(input.startTime);
 
   const payload = {
     code,
@@ -360,6 +366,7 @@ export async function upsertAdminEventCode(
     organizerEmail:
       input.organizerEmail.trim().toLowerCase() || organizer.email || null,
     eventDate: /^\d{4}-\d{2}-\d{2}$/.test(eventDate) ? eventDate : null,
+    startTime,
     distanceMiles,
     messageLimit,
     notes: input.notes.trim(),

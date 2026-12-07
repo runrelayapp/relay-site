@@ -11,6 +11,7 @@ import {
   incrementPlatformLifetimeStat
 } from '@/shared/firestore/platformLifetimeStats';
 import { ensureVoiceBlobPlayableOnMobile } from './voice';
+import { resolveNotifyTokens } from './resolve-notify-tokens';
 import { uploadVoiceViaStorageRest } from './storage-upload';
 import type { SubmitPayload, SubmitResult } from '../model/types';
 
@@ -69,6 +70,7 @@ export async function submitEvent(
     raceId,
     runnerName: payload.context.name,
     fromName: payload.fromName,
+    source: 'supporter',
     createdAt: serverTimestamp()
   };
 
@@ -122,6 +124,10 @@ export async function submitEvent(
       console.error('[relay webform] voice upload failed', uploadError);
       throw uploadError;
     }
+    docData.durationSeconds = Math.max(
+      1,
+      Math.round(payload.voiceDurationSeconds ?? 1)
+    );
     if (typeof docData.mediaUrl !== 'string' || !docData.mediaUrl.trim()) {
       const err = new Error('Voice file URL missing after upload') as Error & {
         code?: string;
@@ -129,6 +135,15 @@ export async function submitEvent(
       err.code = 'storage/unknown';
       throw err;
     }
+  }
+
+  const notifyTokens = await resolveNotifyTokens(
+    firebaseCtx.db,
+    raceSnap.data()?.userId
+  ).catch(() => []);
+
+  if (notifyTokens.length > 0) {
+    docData.notifyTokens = notifyTokens;
   }
 
   const eventRef = doc(collection(firebaseCtx.db, 'races', raceId, 'events'), eventId);

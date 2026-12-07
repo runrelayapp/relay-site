@@ -4,6 +4,7 @@ import { LegalNav } from "@/shared/ui/legal-nav";
 import { getAppConfig } from "@/shared/config/env";
 import type { FirebaseContext } from "@/shared/firebase";
 import { t } from "@/shared/lib/i18n";
+import { formatDistanceValue } from "../lib/distance-unit";
 import { formatMile, formatRaceClock } from "../lib/deliver";
 import {
   isSameMileTrigger,
@@ -113,6 +114,34 @@ export function RaceFormScreen({
   const [fromName, setFromName] = useState("");
   const [fromNameError, setFromNameError] = useState("");
   const [voiceBlob, setVoiceBlob] = useState<Blob | null>(null);
+  const [voiceDurationSeconds, setVoiceDurationSeconds] = useState(1);
+  const [maxVoiceSeconds, setMaxVoiceSeconds] = useState(30);
+
+  useEffect(() => {
+    const raceId = context.raceId;
+    if (!raceId) {
+      return;
+    }
+
+    let cancelled = false;
+    const projectId = getAppConfig().firebase.projectId;
+    const url =
+      `https://us-central1-${projectId}.cloudfunctions.net/getRelayLimits` +
+      `?raceId=${encodeURIComponent(raceId)}`;
+
+    void fetch(url)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { maxVoiceSeconds?: unknown } | null) => {
+        if (!cancelled && body?.maxVoiceSeconds === 120) {
+          setMaxVoiceSeconds(120);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [context.raceId]);
   const [textContent, setTextContent] = useState("");
   const [selectedTrack, setSelectedTrack] = useState<MusicTrack | null>(null);
   const [errorBanner, setErrorBanner] = useState("");
@@ -168,7 +197,16 @@ export function RaceFormScreen({
   const footerNote =
     context.deliverMode === "time"
       ? t("race.footer.time", { time: formatRaceClock(timeTrigger) })
-      : t("race.footer.mile", { mile: formatMile(mileTrigger) });
+      : t(
+          context.distanceUnit === "km" ? "race.footer.km" : "race.footer.mile",
+          {
+            mile:
+              context.distanceUnit === "km"
+                ? formatDistanceValue(mileTrigger, "km")
+                : formatMile(mileTrigger),
+            km: formatDistanceValue(mileTrigger, "km")
+          }
+        );
 
   const handleFormatChange = (format: MessageFormat): void => {
     setActiveFormat(format);
@@ -218,7 +256,11 @@ export function RaceFormScreen({
       setErrorBanner(
         context.deliverMode === "time"
           ? t("race.deliver.conflictBody.time")
-          : t("race.deliver.conflictBody.mile")
+          : t(
+              context.distanceUnit === "km"
+                ? "race.deliver.conflictBody.km"
+                : "race.deliver.conflictBody.mile"
+            )
       );
       return;
     }
@@ -254,6 +296,7 @@ export function RaceFormScreen({
         track: activeFormat === "song" ? selectedTrack ?? undefined : undefined,
         voiceBlob:
           activeFormat === "voice" ? voiceBlob ?? undefined : undefined,
+        voiceDurationSeconds,
       });
       await shutdownFirestore(firebaseCtx);
       navigate(
@@ -288,7 +331,11 @@ export function RaceFormScreen({
         <p className="lede">
           {context.deliverMode === "time"
             ? t("race.greeting.lede.time")
-            : t("race.greeting.lede.mile")}
+            : t(
+                context.distanceUnit === "km"
+                  ? "race.greeting.lede.km"
+                  : "race.greeting.lede.mile"
+              )}
         </p>
 
         <FromNameField
@@ -301,8 +348,9 @@ export function RaceFormScreen({
 
         <VoicePanel
           isActive={activeFormat === "voice"}
-          maxVoiceSeconds={config.maxVoiceSeconds}
+          maxVoiceSeconds={maxVoiceSeconds}
           voiceBlob={voiceBlob}
+          onDurationSecondsChange={setVoiceDurationSeconds}
           onVoiceBlobChange={setVoiceBlob}
           onError={setErrorBanner}
         />

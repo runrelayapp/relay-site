@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { t } from '@/shared/lib/i18n';
 import { LegalNav, type LegalNavCurrent } from '@/shared/ui/legal-nav';
 import relayLogo from '@/shared/assets/brand/relay-logo.png';
@@ -38,7 +37,7 @@ export function LegalDocumentLayout({
 
   return (
     <main className={styles.page}>
-      <Link className={styles.header} to="/">
+      <a className={styles.header} href="/">
         <img
           alt=""
           aria-hidden="true"
@@ -48,7 +47,7 @@ export function LegalDocumentLayout({
           width={24}
         />
         <span className={styles.brand}>{t('legal.brand')}</span>
-      </Link>
+      </a>
 
       <p className={styles.eyebrow}>{eyebrow}</p>
       <h1 className={styles.title}>{title}</h1>

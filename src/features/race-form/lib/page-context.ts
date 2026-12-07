@@ -38,6 +38,7 @@ export function parsePageContext(
     name: t('race.defaultRunner'),
     race: t('race.defaultRace'),
     distance: 0,
+    distanceUnit: 'mi',
     deliverMode: 'mile',
     maxTimeSeconds: 4 * 3600,
     messageTriggerType: 'gps_mile'

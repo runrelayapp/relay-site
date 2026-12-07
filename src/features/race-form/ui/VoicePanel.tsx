@@ -8,6 +8,7 @@ type VoiceState = 'idle' | 'recording' | 'preview';
 interface VoicePanelProps {
   isActive: boolean;
   maxVoiceSeconds: number;
+  onDurationSecondsChange?: (seconds: number) => void;
   voiceBlob: Blob | null;
   onVoiceBlobChange: (blob: Blob | null) => void;
   onError: (message: string) => void;
@@ -17,6 +18,7 @@ export function VoicePanel({
   isActive,
   maxVoiceSeconds,
   voiceBlob,
+  onDurationSecondsChange,
   onVoiceBlobChange,
   onError
 }: VoicePanelProps): React.JSX.Element {
@@ -31,6 +33,7 @@ export function VoicePanel({
   const objectUrlRef = useRef<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
+  const recordSecondsRef = useRef(0);
 
   useEffect(() => {
     return () => {
@@ -98,6 +101,7 @@ export function VoicePanel({
           type: mediaRecorder.mimeType || 'audio/webm'
         });
         onVoiceBlobChange(blob);
+        onDurationSecondsChange?.(recordSecondsRef.current);
         setIsPlaying(false);
         setPlayerElapsed(0);
         setPlayerDuration(0);
@@ -110,6 +114,7 @@ export function VoicePanel({
       recordTimerRef.current = window.setInterval(() => {
         setRecordSeconds((prev) => {
           const next = prev + 1;
+          recordSecondsRef.current = next;
           if (next >= maxVoiceSeconds) {
             mediaRecorder.stop();
           }
@@ -167,7 +172,9 @@ export function VoicePanel({
     >
       <div className={`card voice-record${voiceState !== 'idle' ? ' hidden' : ''}`}>
         <p className="voice-record__hint">
-          {t('race.voice.limitHint', { seconds: maxVoiceSeconds })}
+          {maxVoiceSeconds >= 120
+            ? t('race.voice.limitHintLong')
+            : t('race.voice.limitHint', { seconds: maxVoiceSeconds })}
         </p>
         <button type="button" className="btn btn--primary voice-record__cta" onClick={() => void handleStart()}>
           <svg className="btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">

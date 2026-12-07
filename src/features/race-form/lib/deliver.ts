@@ -1,4 +1,11 @@
-import type { DeliverMode, MessageTriggerType, MilestoneSnap, TimeSnap } from '../model/types';
+import type {
+  DeliverMode,
+  DistanceUnit,
+  MessageTriggerType,
+  MilestoneSnap,
+  TimeSnap
+} from '../model/types';
+import { formatDistanceValue } from './distance-unit';
 
 export function deliverModeFromMessageTrigger(trigger: unknown): DeliverMode {
   return trigger === 'timer_time' ? 'time' : 'mile';
@@ -107,7 +114,8 @@ export function formatMile(value: number): string {
 
 export function nearestMilestone(
   mile: number,
-  distance: number
+  distance: number,
+  unit: DistanceUnit = 'mi'
 ): MilestoneSnap {
   const snaps = buildMilestoneSnaps(distance);
   const clamped = Math.min(Math.max(0, mile), Math.max(0.1, distance));
@@ -127,7 +135,12 @@ export function nearestMilestone(
     return best;
   }
 
-  return { mile: clamped, title: `Mile ${formatMile(clamped)}`, detail: '' };
+  const noun = unit === 'km' ? 'Km' : 'Mile';
+  return {
+    mile: clamped,
+    title: `${noun} ${formatDistanceValue(clamped, unit)}`,
+    detail: ''
+  };
 }
 
 export function formatDurationMs(ms: number): string {

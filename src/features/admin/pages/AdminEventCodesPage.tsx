@@ -64,6 +64,7 @@ export function AdminEventCodesPage(): React.JSX.Element {
   const [organizerId, setOrganizerId] = useState('');
   const [createEventName, setCreateEventName] = useState('');
   const [createEventDate, setCreateEventDate] = useState('');
+  const [createStartTime, setCreateStartTime] = useState('09:00');
   const [createDistanceMiles, setCreateDistanceMiles] = useState(26.2);
   const [createMessageLimit, setCreateMessageLimit] = useState(10);
   const [notes, setNotes] = useState('');
@@ -75,6 +76,7 @@ export function AdminEventCodesPage(): React.JSX.Element {
   const [detailError, setDetailError] = useState('');
   const [editEventName, setEditEventName] = useState('');
   const [editEventDate, setEditEventDate] = useState('');
+  const [editStartTime, setEditStartTime] = useState('09:00');
   const [editDistanceMiles, setEditDistanceMiles] = useState(26.2);
   const [editMessageLimit, setEditMessageLimit] = useState(10);
   const [editOrganizerEmail, setEditOrganizerEmail] = useState('');
@@ -171,6 +173,7 @@ export function AdminEventCodesPage(): React.JSX.Element {
     setOrganizerId('');
     setCreateEventName('');
     setCreateEventDate('');
+    setCreateStartTime('09:00');
     setCreateDistanceMiles(26.2);
     setCreateMessageLimit(10);
     setNotes('');
@@ -204,6 +207,7 @@ export function AdminEventCodesPage(): React.JSX.Element {
         eventName: createEventName.trim(),
         organizerEmail: '',
         eventDate: createEventDate.trim(),
+        startTime: createStartTime,
         distanceMiles: createDistanceMiles,
         messageLimit: createMessageLimit,
         notes
@@ -221,6 +225,7 @@ export function AdminEventCodesPage(): React.JSX.Element {
   const applyDetailFields = (item: AdminEventCode): void => {
     setEditEventName(item.eventName);
     setEditEventDate(item.eventDate ?? '');
+    setEditStartTime(item.startTime ?? '09:00');
     setEditDistanceMiles(item.distanceMiles ?? 26.2);
     setEditMessageLimit(item.messageLimit);
     setEditOrganizerEmail(item.organizerEmail ?? '');
@@ -285,6 +290,7 @@ export function AdminEventCodesPage(): React.JSX.Element {
         organizerEmail: editOrganizerEmail,
         organizerId: editOrganizerId,
         eventDate: editEventDate.trim(),
+        startTime: editStartTime,
         distanceMiles: editDistanceMiles,
         messageLimit: editMessageLimit,
         notes: editNotes
@@ -527,6 +533,18 @@ export function AdminEventCodesPage(): React.JSX.Element {
                 onChange={(event) => setCreateEventDate(event.target.value)}
               />
             </div>
+            <div className={consoleStyles.fieldGroup}>
+              <label className={consoleStyles.fieldLabel} htmlFor="admin-create-start-time">
+                {t('admin.eventCodes.field.startTime')}
+              </label>
+              <input
+                id="admin-create-start-time"
+                className={consoleStyles.field}
+                type="time"
+                value={createStartTime}
+                onChange={(event) => setCreateStartTime(event.target.value)}
+              />
+            </div>
           </div>
           <div className={consoleStyles.formGrid}>
             <div className={consoleStyles.fieldGroup}>
@@ -618,16 +636,28 @@ export function AdminEventCodesPage(): React.JSX.Element {
                 <label className={consoleStyles.fieldLabel} htmlFor="event-edit-event-date">
                   {t('admin.eventCodes.field.eventDate')}
                 </label>
-                <input
-                  id="event-edit-event-date"
-                  className={consoleStyles.field}
-                  type="date"
-                  value={editEventDate}
-                  onChange={(event) => setEditEventDate(event.target.value)}
-                />
+                  <input
+                    id="event-edit-event-date"
+                    className={consoleStyles.field}
+                    type="date"
+                    value={editEventDate}
+                    onChange={(event) => setEditEventDate(event.target.value)}
+                  />
+                </div>
+                <div className={consoleStyles.fieldGroup}>
+                  <label className={consoleStyles.fieldLabel} htmlFor="event-edit-start-time">
+                    {t('admin.eventCodes.field.startTime')}
+                  </label>
+                  <input
+                    id="event-edit-start-time"
+                    className={consoleStyles.field}
+                    type="time"
+                    value={editStartTime}
+                    onChange={(event) => setEditStartTime(event.target.value)}
+                  />
+                </div>
               </div>
-            </div>
-            <div className={`${consoleStyles.formGrid} ${consoleStyles.modalFormTop}`}>
+              <div className={`${consoleStyles.formGrid} ${consoleStyles.modalFormTop}`}>
               <div className={consoleStyles.fieldGroup}>
                 <label className={consoleStyles.fieldLabel} htmlFor="event-edit-distance">
                   {t('admin.eventCodes.field.distanceMiles')}

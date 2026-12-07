@@ -87,6 +87,7 @@ export interface AdminEventCode {
   organizerUserId: string | null;
   organizerEmail: string | null;
   eventDate: string | null;
+  startTime: string | null;
   distanceMiles: number | null;
   messageLimit: number;
   notes: string;
@@ -108,6 +109,22 @@ export interface AdminReview {
   runnerEmail: string | null;
   raceName: string | null;
   raceDate: string | null;
+}
+
+export interface AdminReportPerson {
+  uid: string;
+  username: string | null;
+  fullName: string | null;
+  email: string | null;
+}
+
+export interface AdminReport {
+  id: string;
+  reason: string;
+  details: string;
+  createdAtMs: number | null;
+  reporter: AdminReportPerson;
+  target: AdminReportPerson;
 }
 
 export interface AdminOrganizer {

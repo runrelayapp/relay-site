@@ -1,7 +1,7 @@
 import { t } from '@/shared/lib/i18n';
+import { formatDistanceValue, formatFinishDistance } from '../lib/distance-unit';
 import {
   buildTimeSnaps,
-  formatMile,
   formatRaceClock,
   nearestMilestone,
   nearestTimeSnap
@@ -56,8 +56,9 @@ export function DeliverCard({
   let pointLabel = '';
   let detail = '';
   let startLabel = t('race.deliver.startMile');
-  let endLabel = `Finish · ${formatMile(context.distance)}`;
+  let endLabel = `Finish · ${formatFinishDistance(context.distance, context.distanceUnit)}`;
   let ariaValueText: string | undefined;
+  const distanceNoun = context.distanceUnit === 'km' ? 'Km' : 'Mile';
 
   if (isTime) {
     const snap = nearestTimeSnap(timeTrigger, context.maxTimeSeconds, timeSnaps);
@@ -67,12 +68,17 @@ export function DeliverCard({
     endLabel = `Finish · ${formatRaceClock(context.maxTimeSeconds)}`;
     ariaValueText = formatRaceClock(timeTrigger);
   } else {
-    const snap = nearestMilestone(mileTrigger, context.distance);
-    pointLabel = snap.title.startsWith('Mile ')
+    const snap = nearestMilestone(
+      mileTrigger,
+      context.distance,
+      context.distanceUnit
+    );
+    const formatted = formatDistanceValue(mileTrigger, context.distanceUnit);
+    pointLabel = snap.title.startsWith(`${distanceNoun} `)
       ? snap.title
-      : `Mile ${formatMile(mileTrigger)} · ${snap.title}`;
+      : `${distanceNoun} ${formatted} · ${snap.title}`;
     detail = snap.detail;
-    ariaValueText = `Mile ${formatMile(mileTrigger)}`;
+    ariaValueText = `${distanceNoun} ${formatted}`;
   }
 
   const handleInput = (percent: number): void => {

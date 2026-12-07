@@ -1,5 +1,4 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { t } from '@/shared/lib/i18n';
 import { LegalNav } from '@/shared/ui/legal-nav';
 import relayLogo from '@/shared/assets/brand/relay-logo.png';
@@ -137,7 +136,7 @@ export function SupportPage(): React.JSX.Element {
 
   return (
     <main className={styles.page}>
-      <Link className={styles.header} to="/">
+      <a className={styles.header} href="/">
         <img
           alt=""
           aria-hidden="true"
@@ -147,7 +146,7 @@ export function SupportPage(): React.JSX.Element {
           width={26}
         />
         <span className={styles.brand}>{t('support.brand')}</span>
-      </Link>
+      </a>
 
       <header className={styles.hero}>
         <h1 className={styles.title}>
@@ -328,7 +327,7 @@ export function SupportPage(): React.JSX.Element {
 
       <footer className={styles.footer}>
         {t('support.footer.before')}
-        <Link to="/">{t('support.footer.home')}</Link>
+        <a href="/">{t('support.footer.home')}</a>
         {t('support.footer.mid')}
         <a
           href="https://www.instagram.com/run.relay/"

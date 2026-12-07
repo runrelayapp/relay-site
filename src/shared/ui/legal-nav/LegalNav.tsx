@@ -49,6 +49,8 @@ export function LegalNav({
           ) : null}
           {item.key === current ? (
             <span className={styles.current}>{t(item.labelKey)}</span>
+          ) : item.key === 'home' ? (
+            <a href={item.to}>{t(item.labelKey)}</a>
           ) : (
             <Link to={item.to}>{t(item.labelKey)}</Link>
           )}

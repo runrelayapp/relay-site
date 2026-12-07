@@ -2,6 +2,7 @@ import type {
   AdminEventCode,
   AdminOrganizer,
   AdminRaceSummary,
+  AdminReport,
   AdminReview,
   AdminUserSummary
 } from '../model/types';
@@ -53,6 +54,26 @@ export function filterAdminReview(item: AdminReview, query: string): boolean {
     item.runnerUsername ?? '',
     item.userId,
     String(item.rating)
+  ].join(' ');
+  return blob.toLowerCase().includes(q);
+}
+
+export function filterAdminReport(item: AdminReport, query: string): boolean {
+  const q = normalizeNeedle(query);
+  if (!q) {
+    return true;
+  }
+  const blob = [
+    item.reason,
+    item.details,
+    item.reporter.uid,
+    item.reporter.username ?? '',
+    item.reporter.fullName ?? '',
+    item.reporter.email ?? '',
+    item.target.uid,
+    item.target.username ?? '',
+    item.target.fullName ?? '',
+    item.target.email ?? ''
   ].join(' ');
   return blob.toLowerCase().includes(q);
 }

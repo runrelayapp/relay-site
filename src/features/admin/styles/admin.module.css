@@ -1142,6 +1142,17 @@
   text-transform: uppercase;
 }
 
+.reportDetails {
+  grid-column: 1 / -1;
+}
+
+.reportDetails strong {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 @media (max-width: 767px) {
   .adminMain,
   .adminFrameCollapsed .adminMain {

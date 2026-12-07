@@ -7,6 +7,7 @@ export { AdminUsersPage } from './pages/AdminUsersPage';
 export { AdminOrganizersPage } from './pages/AdminOrganizersPage';
 export { AdminOrganizerDetailPage } from './pages/AdminOrganizerDetailPage';
 export { AdminReviewsPage } from './pages/AdminReviewsPage';
+export { AdminReportsPage } from './pages/AdminReportsPage';
 export { AdminAuthGate } from './ui/AdminAuthGate';
 export { useAdminSession } from './hooks/useAdminSession';
 export type { AdminSession } from './hooks/useAdminSession';

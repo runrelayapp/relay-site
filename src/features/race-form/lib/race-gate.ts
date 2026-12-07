@@ -5,6 +5,7 @@ import {
   deliverModeFromMessageTrigger,
   messageTriggerFromFirestore
 } from './deliver';
+import { parseDistanceUnit } from './distance-unit';
 import { mapRaceGateError } from './errors';
 import type { PageContext, RaceGateResult } from '../model/types';
 
@@ -120,12 +121,27 @@ export async function resolveRaceGate(
     const runnerUserId =
       typeof data.userId === 'string' && data.userId.trim() ? data.userId.trim() : undefined;
 
+    let distanceUnit = context.distanceUnit;
+
+    if (runnerUserId) {
+      try {
+        const userSnap = await getDoc(doc(firebaseCtx.db, 'users', runnerUserId));
+        if (userSnap.exists()) {
+          const profile = userSnap.data() as Record<string, unknown>;
+          distanceUnit = parseDistanceUnit(profile.distanceUnit);
+        }
+      } catch {
+        // Public form still works if the profile read fails.
+      }
+    }
+
     const enriched: PageContext = {
       ...context,
       raceId,
       name: context.nameOverride || context.name,
       race: raceLabel,
       distance: fromFirestoreMiles != null ? fromFirestoreMiles : 0,
+      distanceUnit,
       deliverMode,
       maxTimeSeconds: goalSeconds,
       messageTriggerType,

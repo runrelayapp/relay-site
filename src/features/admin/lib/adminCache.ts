@@ -36,7 +36,8 @@ export const ADMIN_CACHE_KEYS = {
   deliveryStatsByCode: (code: string) =>
     `deliveryStats:code:${code.trim().toUpperCase()}`,
   reviewsSearch: (query: string) => `reviews:search:${query.trim().toLowerCase()}`,
-  review: (id: string) => `reviews:item:${id}`
+  review: (id: string) => `reviews:item:${id}`,
+  reportsSearch: (query: string) => `reports:search:${query.trim().toLowerCase()}`
 } as const;
 
 export interface AdminCacheReadOptions {

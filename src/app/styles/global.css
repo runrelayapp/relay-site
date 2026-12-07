@@ -23,6 +23,68 @@ html[data-theme='landing'] body {
   line-height: 1.6;
 }
 
+html[data-landing-home='true'] body::before {
+  display: none;
+}
+
+html[data-landing-home='true'],
+html[data-landing-home='true'] body {
+  overflow-x: hidden;
+}
+
+html[data-landing-home='true'] {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-landing-home='true'] {
+    scroll-behavior: auto;
+  }
+}
+
+body.landing-cursor-active,
+body.landing-cursor-active a,
+body.landing-cursor-active button {
+  cursor: none;
+}
+
+.landing-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e8703f;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  display: none;
+  animation: landing-cursor-pulse 2.2s ease-out infinite;
+}
+
+.landing-cursor-dot.is-active {
+  display: block;
+}
+
+.landing-cursor-dot.is-hovering {
+  width: 26px;
+  height: 26px;
+  background: #f4ece0;
+}
+
+@keyframes landing-cursor-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 112, 63, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(232, 112, 63, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 112, 63, 0);
+  }
+}
+
 html[data-theme='landing'] body::before {
   content: '';
   position: fixed;

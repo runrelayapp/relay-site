@@ -16,6 +16,7 @@ import type { FirebaseContext } from '@/shared/firebase';
 export interface EventCodeRegistryFields {
   messageLimit: number;
   eventDate: string | null;
+  startTime: string | null;
   distanceMiles: number | null;
 }
 
@@ -31,10 +32,24 @@ export function parseEventCodeMessageLimit(value: unknown): number {
 /** Default limit when an organizer creates an event from the portal (not admin). */
 export const DEFAULT_ORGANIZER_EVENT_MESSAGE_LIMIT = 1;
 
+export function parseEventStartTime(value: unknown): string | null {
+  if (typeof value !== 'string') {
+    return null;
+  }
+
+  const match = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(value.trim());
+  if (!match) {
+    return null;
+  }
+
+  return `${match[1].padStart(2, '0')}:${match[2]}`;
+}
+
 export function mapEventCodeRegistryFields(data: DocumentData): EventCodeRegistryFields {
   return {
     messageLimit: parseEventCodeMessageLimit(data.messageLimit),
     eventDate: typeof data.eventDate === 'string' ? data.eventDate : null,
+    startTime: parseEventStartTime(data.startTime),
     distanceMiles:
       typeof data.distanceMiles === 'number' && Number.isFinite(data.distanceMiles)
         ? data.distanceMiles

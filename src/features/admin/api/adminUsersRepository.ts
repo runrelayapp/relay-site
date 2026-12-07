@@ -230,6 +230,16 @@ export async function setAdminUserRelayPlus(
     doc(firebaseCtx.db, 'users', userId),
     {
       relayPlus,
+      relayPlusSource: 'admin',
+      relayPlusUpdatedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    },
+    { merge: true }
+  );
+  await setDoc(
+    doc(firebaseCtx.db, 'publicProfiles', userId),
+    {
+      relayPlus,
       updatedAt: serverTimestamp()
     },
     { merge: true }
